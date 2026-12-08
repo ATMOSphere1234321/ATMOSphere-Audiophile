@@ -4,7 +4,7 @@ cd -- "$(dirname -- "$0")"
 export JAVA_HOME="${JAVA_HOME:-/usr/lib/jvm/java-21-openjdk-amd64}"
 export PATH="$JAVA_HOME/bin:$PATH"
 export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-$HOME/Android/Sdk}}"
-aosp_root="${AUDIOPHILE_AOSP_ROOT:-$(cd ../../../.. && pwd)}"
+aosp_root="${AUDIOPHILE_AOSP_ROOT:-$(git rev-parse --show-superproject-working-tree)}"
 
 ./gradlew --no-daemon --max-workers=2 -Patmosphere :app:assembleRelease
 mkdir -p build
